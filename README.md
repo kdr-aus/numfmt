@@ -193,8 +193,8 @@ assert_eq!(f.fmt(12345.0), "12,345.0");
 f = "[n/]".parse().unwrap(); // use no separator
 assert_eq!(f.fmt(12345.0), "12345.0");
 
-f = "[n/.]".parse().unwrap(); // use a period
-assert_eq!(f.fmt(12345.0), "12.345.0");
+f = "[n/.]".parse().unwrap(); // use a period (this switches the decimal marker to a comma)
+assert_eq!(f.fmt(12345.0), "12.345,0");
 
 f = "[n/_]".parse().unwrap(); // use a underscroll
 assert_eq!(f.fmt(12345.0), "12_345.0");
